@@ -11,9 +11,10 @@
 		<div id="wrapper">
 			<div id="bg"></div>
 			<div id="overlay"></div>
+			<div class="live-timestamp-bar"><span class="status-dot"></span><span id="live-clock">Loading time...</span></div>
 			<div id="main">
 				<header id="header">
-					<h1>Professional</h1>
+					<h1 aria-label="Professional">Professional</h1>
 					<br>
 					<div class="page-links" aria-label="Explore Sofia's profile">
 						<a class="ghost-pill" href="index.html">Home</a>
@@ -30,8 +31,9 @@
 						</ul>
 					</nav>
 				</header>
+				<!-- Footer -->
 				<footer id="footer">
-					<span class="copyright">&copy; Sofia Zareva. Design: <a href="http://html5up.net">HTML5 UP</a>.</span>
+				<span class="copyright">&copy; Sofia Zareva 2026 </span>
 				</footer>
 			</div>
 		</div>
@@ -39,6 +41,38 @@
 			window.onload = function() { document.body.classList.remove('is-preload'); }
 			window.ontouchmove = function() { return false; }
 			window.onorientationchange = function() { document.body.scrollTop = 0; }
+		</script>
+		<script>
+			const heroHeading = document.querySelector('#header h1');
+			const heroName = heroHeading.textContent;
+
+			heroHeading.replaceChildren(...Array.from(heroName, (character, index) => {
+				const span = document.createElement('span');
+				span.className = 'char';
+				span.setAttribute('aria-hidden', 'true');
+				span.textContent = character === ' ' ? '\u00a0' : character;
+				span.style.animationDelay = `${0.45 + index * 0.055}s`;
+				return span;
+			}));
+
+			const liveClock = document.getElementById('live-clock');
+			const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+				year: 'numeric',
+				month: 'short',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit',
+				hourCycle: 'h23',
+				timeZoneName: 'short'
+			});
+
+			function updateLiveClock() {
+				liveClock.textContent = dateTimeFormat.format(new Date());
+			}
+
+			updateLiveClock();
+			window.setInterval(updateLiveClock, 1000);
 		</script>
 	</body>
 </html>
