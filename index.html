@@ -11,8 +11,17 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 		<link rel="stylesheet" href="assets/css/main.css" />
 		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+		<style>
+			body, #header, #footer {
+				cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3L22 6L8 23L3 3Z' fill='%23ffffff' stroke='%23111111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+			}
+
+			a, button, .scroll-arrow {
+				cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpath d='M3 3L22 6L8 23L3 3Z' fill='%23ffd166' stroke='%23111111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer;
+			}
+		</style>
 	</head>
-	<body class="is-preload">
+	<body id="top" class="is-preload">
 		<div id="wrapper">
 			<div id="bg"></div>
 			<div id="overlay"></div>
@@ -30,18 +39,25 @@
 						<nav>
 							<ul>
 							
-								<li><a href="https://www.linkedin.com/in/sofia-zareva" class="icon brands fa-linkedin-in"><span class="label">LinkedIn</span></a></li>
-								<li><a href="https://github.com/sof-zar-git-2026" class="icon brands fa-github"><span class="label">Github</span></a></li>
+								<li><a href="https://www.linkedin.com/in/sofia-zareva" class="icon brands fa-linkedin-in" target="_blank" rel="noopener noreferrer"><span class="label">LinkedIn</span></a></li>
+								<li><a href="https://github.com/sof-zar-git-2026" class="icon brands fa-github" target="_blank" rel="noopener noreferrer"><span class="label">Github</span></a></li>
 								<li><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#50;&#54;&#52;&#53;&#50;&#57;&#56;&#55;&#64;&#115;&#116;&#117;&#100;&#101;&#110;&#116;&#109;&#97;&#105;&#108;&#46;&#117;&#108;&#46;&#105;&#101;" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 							</ul>
 						</nav>
-						<a href="#about" class="scroll-arrow icon solid fa-chevron-down"><span class="label">Scroll to About Me</span></a>
+						<a href="#about" class="scroll-arrow">
+							<span class="scroll-text">About Me</span>
+							<span class="icon solid fa-chevron-down"></span>
+						</a>
 					</header>
 
 					<section id="about">
 						<h2>About Me</h2>
 						<p>I am in the first year of my Immersive Software Engineering degree at the University of Limerick. I am developing a strong foundation in technology, problem-solving and the process of turning ideas into useful digital experiences.</p>
 						<p>I am especially interested in UX/UI design and creating clear, accessible interfaces that feel human. I enjoy combining visual creativity with research and development to make digital products that people genuinely enjoy using.</p>
+						<a href="#top" class="scroll-arrow scroll-arrow--top">
+							<span class="scroll-text">Back to Top</span>
+							<span class="icon solid fa-chevron-up"></span>
+						</a>
 					</section>
 
 				<!-- Footer -->

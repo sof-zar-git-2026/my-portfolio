@@ -782,12 +782,21 @@ input, select, textarea {
 		font-size: 1.4em;
 		margin: 2em auto 0;
 		text-decoration: none;
-		width: 2em;
+		width: auto;
 	}
+
+		.scroll-text {
+			margin-right: 0.5em;
+		}
 
 		.scroll-arrow:hover {
 			color: #fff;
 			border: none !important;
+		}
+
+		.scroll-arrow--top {
+			margin-top: 1.5em;
+			text-align: center;
 		}
 
 	#about {
