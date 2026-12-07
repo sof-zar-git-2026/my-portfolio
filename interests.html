@@ -1,0 +1,77 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Interests | Sofia Zareva</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/subpages.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload interests-page">
+		<div id="wrapper">
+			<div id="bg"></div>
+			<div id="overlay"></div>
+			<div class="live-timestamp-bar"><span class="status-dot"></span><span id="live-clock">Loading time...</span></div>
+			<main id="main" class="subpage-main">
+				<nav class="subpage-nav" aria-label="Main navigation">
+					<a href="index.html">Home</a>
+					<a href="projects.html">Projects</a>
+					<a href="development.html">Professional Development</a>
+					<a href="interests.html" aria-current="page">Interests</a>
+				</nav>
+				<article class="subpage-card">
+					<h1 aria-label="Interests">Interests</h1>
+					<p class="page-lead">A few things I enjoy beyond my studies and that continue to inspire my creativity and curiosity.</p>
+					<section>
+						<h2>Music</h2>
+						<p>Add a little about the music, artists or genres you enjoy, and how music fits into your everyday life.</p>
+					</section>
+					<section>
+						<h2>Languages</h2>
+						<p>Use this space to share the languages you are learning and what you find interesting about them and their cultures.</p>
+					</section>
+					<section>
+						<h2>Life Outside the Screen</h2>
+						<p>Include other hobbies and interests here, along with a mention of the cats you love spending time with.</p>
+					</section>
+					<a class="back-home" href="index.html">Back to Home</a>
+				</article>
+			</main>
+		</div>
+		<script>
+			window.onload = function() { document.body.classList.remove('is-preload'); }
+
+			const heroHeading = document.querySelector('.subpage-card h1');
+			const heroName = heroHeading.textContent;
+
+			heroHeading.replaceChildren(...Array.from(heroName, (character, index) => {
+				const span = document.createElement('span');
+				span.className = 'char';
+				span.setAttribute('aria-hidden', 'true');
+				span.textContent = character === ' ' ? '\u00a0' : character;
+				span.style.animationDelay = `${0.45 + index * 0.055}s`;
+				return span;
+			}));
+
+			const liveClock = document.getElementById('live-clock');
+			const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+				year: 'numeric',
+				month: 'short',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit',
+				hourCycle: 'h23',
+				timeZoneName: 'short'
+			});
+
+			function updateLiveClock() {
+				liveClock.textContent = dateTimeFormat.format(new Date());
+			}
+
+			updateLiveClock();
+			window.setInterval(updateLiveClock, 1000);
+		</script>
+	</body>
+</html>

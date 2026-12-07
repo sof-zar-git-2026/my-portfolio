@@ -1,0 +1,77 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<title>Projects | Sofia Zareva</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/subpages.css" />
+		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+	</head>
+	<body class="is-preload projects-page">
+		<div id="wrapper">
+			<div id="bg"></div>
+			<div id="overlay"></div>
+			<div class="live-timestamp-bar"><span class="status-dot"></span><span id="live-clock">Loading time...</span></div>
+			<main id="main" class="subpage-main">
+				<nav class="subpage-nav" aria-label="Main navigation">
+					<a href="index.html">Home</a>
+					<a href="projects.html" aria-current="page">Projects</a>
+					<a href="development.html">Professional Development</a>
+					<a href="interests.html">Interests</a>
+				</nav>
+				<article class="subpage-card">
+					<h1 aria-label="Projects">Projects</h1>
+					<p class="page-lead">A space for documenting ideas, experiments and projects as I develop my skills in immersive software engineering and UX/UI design.</p>
+					<section>
+						<h2>Featured Project</h2>
+						<p>Add a short overview of a project here, including its purpose, the people it serves and the problem it aims to solve.</p>
+					</section>
+					<section>
+						<h2>Design Process</h2>
+						<p>Use this section to describe the research, sketches, prototypes and design decisions behind a project.</p>
+					</section>
+					<section>
+						<h2>What I’m Learning</h2>
+						<p>Share the tools, techniques and lessons gained while planning, building and refining your work.</p>
+					</section>
+					<a class="back-home" href="index.html">Back to Home</a>
+				</article>
+			</main>
+		</div>
+		<script>
+			window.onload = function() { document.body.classList.remove('is-preload'); }
+
+			const heroHeading = document.querySelector('.subpage-card h1');
+			const heroName = heroHeading.textContent;
+
+			heroHeading.replaceChildren(...Array.from(heroName, (character, index) => {
+				const span = document.createElement('span');
+				span.className = 'char';
+				span.setAttribute('aria-hidden', 'true');
+				span.textContent = character === ' ' ? '\u00a0' : character;
+				span.style.animationDelay = `${0.45 + index * 0.055}s`;
+				return span;
+			}));
+
+			const liveClock = document.getElementById('live-clock');
+			const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+				year: 'numeric',
+				month: 'short',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit',
+				hourCycle: 'h23',
+				timeZoneName: 'short'
+			});
+
+			function updateLiveClock() {
+				liveClock.textContent = dateTimeFormat.format(new Date());
+			}
+
+			updateLiveClock();
+			window.setInterval(updateLiveClock, 1000);
+		</script>
+	</body>
+</html>
