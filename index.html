@@ -21,7 +21,7 @@
 
 				<!-- Header -->
 					<header id="header">
-						<h1>Sofia Zareva</h1>
+						<h1 aria-label="Sofia Zareva">Sofia Zareva</h1>
 						<p class="role-tagline">Immersive Software Engineering @ UL &nbsp;&bull;&nbsp; UX/UI Design</p>
 						<p class="intro-bio">Welcome! I'm a first-year software engineering student crafting <strong>intuitive, human-centered digital experiences</strong>. When I step away from the screen, you'll usually find me immersed in music, learning languages, or hanging out with cats.</p>
 						<div class="page-links" aria-label="Explore Sofia's profile">
@@ -55,7 +55,7 @@
 
 				<!-- Footer -->
 					<footer id="footer">
-						<span class="copyright">&copy; Untitled. Design: <a href="http://html5up.net">HTML5 UP</a>.</span>
+						<span class="copyright">&copy; Sofia Zareva 2026. Design: <a href="http://html5up.net">HTML5 UP</a>.</span>
 					</footer>
 
 			</div>
@@ -66,6 +66,18 @@
 			window.onorientationchange = function() { document.body.scrollTop = 0; }
 		</script>
 		<script>
+			const heroHeading = document.querySelector('#header h1');
+			const heroName = heroHeading.textContent;
+
+			heroHeading.replaceChildren(...Array.from(heroName, (character, index) => {
+				const span = document.createElement('span');
+				span.className = 'char';
+				span.setAttribute('aria-hidden', 'true');
+				span.textContent = character === ' ' ? '\u00a0' : character;
+				span.style.animationDelay = `${0.45 + index * 0.055}s`;
+				return span;
+			}));
+
 			const liveClock = document.getElementById('live-clock');
 			const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
 				year: 'numeric',
