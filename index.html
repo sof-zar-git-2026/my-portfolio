@@ -16,6 +16,7 @@
 		<div id="wrapper">
 			<div id="bg"></div>
 			<div id="overlay"></div>
+			<div class="live-timestamp-bar"><span class="status-dot"></span><span id="live-clock">Loading time...</span></div>
 			<div id="main">
 
 				<!-- Header -->
@@ -63,6 +64,26 @@
 			window.onload = function() { document.body.classList.remove('is-preload'); }
 			window.ontouchmove = function() { return false; }
 			window.onorientationchange = function() { document.body.scrollTop = 0; }
+		</script>
+		<script>
+			const liveClock = document.getElementById('live-clock');
+			const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
+				year: 'numeric',
+				month: 'short',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit',
+				hourCycle: 'h23',
+				timeZoneName: 'short'
+			});
+
+			function updateLiveClock() {
+				liveClock.textContent = dateTimeFormat.format(new Date());
+			}
+
+			updateLiveClock();
+			window.setInterval(updateLiveClock, 1000);
 		</script>
 	</body>
 </html>
