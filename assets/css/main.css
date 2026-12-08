@@ -1561,7 +1561,7 @@ input, select, textarea {
 /* Site-wide navigation and contact footer */
 
 	.site-header {
-		position: fixed;
+		position: absolute;
 		top: 0;
 		left: 0;
 		z-index: 20;
@@ -1611,8 +1611,11 @@ input, select, textarea {
 		font-size: 0.78em;
 		font-weight: 600;
 		letter-spacing: 0.06em;
-		text-transform: lowercase;
 		transition: color 0.2s ease;
+	}
+
+	.site-nav a {
+		text-transform: capitalize;
 	}
 
 	.site-nav a:not(.contact-link)::after,
@@ -1762,6 +1765,7 @@ input, select, textarea {
 
 	@media screen and (max-width: 760px) {
 		.site-header {
+			position: fixed;
 			min-height: 4.5em;
 			padding: 0.5em 1.1em;
 		}
