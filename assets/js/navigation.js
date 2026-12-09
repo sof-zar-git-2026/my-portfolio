@@ -57,3 +57,23 @@ document.addEventListener('keydown', (event) => {
 		}
 	}
 });
+
+const liveClock = document.getElementById('live-clock');
+const dateTimeFormat = new Intl.DateTimeFormat('en-GB', {
+	day: '2-digit',
+	month: 'short',
+	year: 'numeric',
+	hour: '2-digit',
+	minute: '2-digit',
+	hourCycle: 'h23'
+});
+
+function updateLiveClock() {
+	const parts = Object.fromEntries(
+		dateTimeFormat.formatToParts(new Date()).map(({ type, value }) => [type, value])
+	);
+	liveClock.textContent = `${parts.day} ${parts.month} ${parts.year} · ${parts.hour}:${parts.minute}`;
+}
+
+updateLiveClock();
+window.setInterval(updateLiveClock, 60000);

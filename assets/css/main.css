@@ -952,10 +952,7 @@ input, select, textarea {
 /* Footer */
 
 	#footer {
-		background-image: -moz-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.5) 75%);
-		background-image: -webkit-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.5) 75%);
-		background-image: -ms-linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.5) 75%);
-		background-image: linear-gradient(top, rgba(0,0,0,0), rgba(0,0,0,0.5) 75%);
+		background: transparent;
 		bottom: auto !important;
 		cursor: default;
 		height: 6em;
@@ -1669,81 +1666,158 @@ input, select, textarea {
 		height: auto;
 		padding: 3.5em 2em 1.5em;
 		line-height: 1.5;
+		background: transparent;
 	}
 
 	.connect-section {
-		width: min(100%, 850px);
+		width: min(100%, 900px);
 		margin: 0 auto;
 		text-align: center;
 	}
 
 	.connect-section > h2 {
-		margin: 0 0 0.3em;
+		margin: 0 0 0.35em;
 		color: #fff;
-		font-size: 2em;
-		font-weight: 700;
+		font-size: 26px;
+		font-weight: 500;
 		letter-spacing: -0.02em;
 	}
 
 	.connect-section > p {
 		margin: 0;
 		color: rgba(255, 255, 255, 0.82);
-		font-size: 0.95em;
+		font-size: 14px;
 	}
 
 	.social-nav {
-		margin: 1.75em auto 2em;
+		margin: 1.5em auto 2em;
 	}
 
 	.social-nav ul {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-evenly;
-		gap: 1.5em;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1em;
 	}
 
 	.social-nav li {
-		display: flex;
-		flex: 1 1 0;
-		flex-direction: column;
-		align-items: center;
+		display: block;
 		width: auto;
 		height: auto;
 		line-height: 1.4;
+		opacity: 1;
+		animation: none;
+		transform: none;
 	}
 
-	.social-nav h3 {
-		margin: 0.6em 0 0.1em;
+	.social-nav a.social-card {
+		display: flex;
+		min-height: 132px;
+		height: 100%;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 20px;
+		border: 1px solid rgba(255, 255, 255, 0.25);
+		border-radius: 6px;
 		color: #fff;
-		font-size: 0.95em;
-		font-weight: 700;
+		text-align: center;
+		text-decoration: none;
+		transition: border-color 0.2s ease, transform 0.2s ease;
 	}
 
-	.social-nav li p {
-		margin: 0;
+	.social-nav a.social-card:before {
+		display: block;
+		position: static;
+		width: auto;
+		height: auto;
+		margin: 0 0 0.6em;
+		border: 0;
+		border-radius: 0;
+		background: transparent;
+		color: #fff;
+		font-size: 26px;
+		line-height: 1;
+	}
+
+	.social-nav a.social-card span {
+		display: block;
+	}
+
+	.social-nav a.social-card:hover {
+		border-color: rgba(255, 255, 255, 0.52);
+		transform: translateY(-3px);
+	}
+
+	.social-nav a.social-card:hover:before,
+	.social-nav a.social-card:active:before {
+		background: transparent;
+		color: #fff;
+	}
+
+	.social-card-title {
+		color: #fff;
+		font-size: 16px;
+		font-weight: 500;
+	}
+
+	.social-card-description {
+		margin-top: 0.2em;
 		color: rgba(255, 255, 255, 0.78);
-		font-size: 0.78em;
+		font-size: 13px;
 	}
 
-	.social-nav a {
-		transition: transform 0.2s ease-in-out;
+	.footer-bottom {
+		display: grid;
+		grid-template-columns: 1fr 1fr 1fr;
+		align-items: center;
+		gap: 1em;
+		width: min(100%, 1100px);
+		margin: 0 auto;
+		padding-top: 1.25em;
+		border-top: 1px solid rgba(255, 255, 255, 0.2);
+		color: rgba(255, 255, 255, 0.72);
+		font-size: 13px;
 	}
 
-	.social-nav a:hover {
-		transform: translateY(-2px);
-	}
-
-	.social-nav a:active {
-		transform: translateY(0);
+	#footer .copyright {
+		display: block;
+		color: inherit;
+		font-size: inherit;
+		letter-spacing: 0;
+		text-align: left;
 	}
 
 	#footer .live-timestamp-bar {
 		position: static;
-		top: auto;
-		right: auto;
-		left: auto;
-		margin: 0 auto 1em;
+		display: block;
+		margin: 0;
+		padding: 0;
 		transform: none;
+		background: transparent;
+		border: 0;
+		border-radius: 0;
+		color: rgba(255, 255, 255, 0.72);
+		font-size: inherit;
+		font-weight: 300;
+		letter-spacing: 0;
+		text-align: center;
+		text-transform: none;
+		box-shadow: none;
+	}
+
+	.back-to-top {
+		justify-self: end;
+		color: rgba(255, 255, 255, 0.82);
+		text-decoration: none;
+	}
+
+	.back-to-top .icon:before {
+		margin-left: 0.35em;
+		font-size: 0.85em;
+	}
+
+	.back-to-top:hover {
+		color: #fff;
 	}
 
 	#about,
@@ -1752,20 +1826,13 @@ input, select, textarea {
 		scroll-margin-top: 6em;
 	}
 
-	#footer .copyright {
-		display: block;
-		color: rgba(255, 255, 255, 0.72);
-		font-size: 0.75em;
-		letter-spacing: 0.04em;
-	}
-
 	.mobile-navigation-open {
 		overflow: hidden !important;
 	}
 
 	@media screen and (max-width: 760px) {
 		.site-header {
-			position: fixed;
+			position: absolute;
 			min-height: 4.5em;
 			padding: 0.5em 1.1em;
 		}
@@ -1901,27 +1968,46 @@ input, select, textarea {
 		#footer {
 			padding: 2.75em 1em 1.25em;
 		}
+
+		.social-nav ul {
+			grid-template-columns: 1fr;
+			gap: 0.75em;
+		}
+
+		.social-nav li {
+			width: min(100%, 420px);
+			margin: 0 auto;
+		}
+
+		.social-nav a.social-card {
+			min-height: 120px;
+		}
+
+		.footer-bottom {
+			grid-template-columns: 1fr;
+			justify-items: center;
+			gap: 0.65em;
+			text-align: center;
+		}
+
+		#footer .copyright,
+		#footer .live-timestamp-bar {
+			text-align: center;
+		}
+
+		.back-to-top {
+			justify-self: center;
+		}
 	}
 
 	@media screen and (max-width: 480px) {
-		.social-nav ul {
-			gap: 0.5em;
-		}
-
-		.social-nav li p {
-			font-size: 0.7em;
-		}
-
 		.connect-section > h2 {
-			font-size: 1.7em;
+			font-size: 26px;
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.social-nav a,
-		.mobile-menu-toggle span,
-		.mobile-menu-scrim,
-		.mobile-drawer {
+		.social-nav a.social-card {
 			transition: none;
 		}
 	}
