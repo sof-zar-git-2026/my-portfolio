@@ -1711,13 +1711,13 @@ input, select, textarea {
 
 	.social-nav a.social-card {
 		display: flex;
-		min-height: 132px;
+		min-height: 148px;
 		height: 100%;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
 		padding: 20px;
-		border: 1px solid rgba(255, 255, 255, 0.25);
+		border: 1.5px solid rgba(255, 255, 255, 0.32);
 		border-radius: 6px;
 		color: #fff;
 		text-align: center;
@@ -1735,7 +1735,7 @@ input, select, textarea {
 		border-radius: 0;
 		background: transparent;
 		color: #fff;
-		font-size: 26px;
+		font-size: 30px;
 		line-height: 1;
 	}
 
@@ -1744,7 +1744,7 @@ input, select, textarea {
 	}
 
 	.social-nav a.social-card:hover {
-		border-color: rgba(255, 255, 255, 0.52);
+		border-color: rgba(255, 255, 255, 0.6);
 		transform: translateY(-3px);
 	}
 
@@ -1756,14 +1756,15 @@ input, select, textarea {
 
 	.social-card-title {
 		color: #fff;
-		font-size: 16px;
-		font-weight: 500;
+		font-size: 18px;
+		font-weight: 600;
 	}
 
 	.social-card-description {
-		margin-top: 0.2em;
-		color: rgba(255, 255, 255, 0.78);
-		font-size: 13px;
+		margin-top: 0.25em;
+		color: rgba(255, 255, 255, 0.9);
+		font-size: 15px;
+		font-weight: 500;
 	}
 
 	.footer-bottom {
@@ -1789,20 +1790,37 @@ input, select, textarea {
 
 	#footer .live-timestamp-bar {
 		position: static;
-		display: block;
+		display: inline-flex;
+		justify-self: center;
+		align-items: center;
+		gap: 0.6em;
 		margin: 0;
-		padding: 0;
+		padding: 0.5em 1.25em;
 		transform: none;
-		background: transparent;
-		border: 0;
-		border-radius: 0;
-		color: rgba(255, 255, 255, 0.72);
-		font-size: inherit;
-		font-weight: 300;
-		letter-spacing: 0;
+		background: rgba(10, 15, 28, 0.42);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 50px;
+		color: #fff;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
 		text-align: center;
-		text-transform: none;
-		box-shadow: none;
+		text-transform: uppercase;
+		white-space: nowrap;
+		box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
+	}
+
+	#footer .live-timestamp-bar::before {
+		content: '';
+		flex: 0 0 8px;
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background-color: #4ade80;
+		box-shadow: 0 0 8px #4ade80;
+		animation: status-pulse 2s ease-in-out infinite;
 	}
 
 	.back-to-top {
@@ -1980,7 +1998,7 @@ input, select, textarea {
 		}
 
 		.social-nav a.social-card {
-			min-height: 120px;
+			min-height: 140px;
 		}
 
 		.footer-bottom {
@@ -1993,6 +2011,10 @@ input, select, textarea {
 		#footer .copyright,
 		#footer .live-timestamp-bar {
 			text-align: center;
+		}
+
+		#footer .live-timestamp-bar {
+			font-size: 0.72rem;
 		}
 
 		.back-to-top {
