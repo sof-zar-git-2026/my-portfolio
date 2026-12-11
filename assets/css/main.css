@@ -1365,11 +1365,46 @@ input, select, textarea {
 		.learning-entry ul {
 			margin: 0;
 			padding-left: 1.25em;
+			list-style: disc;
 		}
 
 		.value-card li,
 		.learning-entry li {
 			margin: 0 0 0.65em;
+			padding-left: 0.25em;
+		}
+
+		.value-card li::marker,
+		.learning-entry li::marker,
+		.profile-block li::marker,
+		.strength-card li::marker,
+		.interest-summary li::marker,
+		.aspirations-block li::marker {
+			color: #fde68a;
+		}
+
+		.profile-block ul,
+		.strength-card ul,
+		.interest-summary,
+		.aspirations-block ul {
+			list-style: disc;
+			padding-left: 1.25em;
+		}
+
+		.profile-block li,
+		.strength-card li,
+		.interest-summary li,
+		.aspirations-block li {
+			padding-left: 0.25em;
+		}
+
+		.section-label {
+			display: inline;
+			color: #fff7b2;
+			font-size: 1.08em;
+			font-weight: 900;
+			letter-spacing: 0.018em;
+			text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(250, 204, 21, 0.38);
 		}
 
 		.value-card li:last-child,
