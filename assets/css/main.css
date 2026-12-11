@@ -949,6 +949,158 @@ input, select, textarea {
 			color: #ffffff;
 		}
 
+		#about .about-copy {
+			max-width: 620px;
+			margin: 0 auto;
+		}
+
+		#about .about-copy p {
+			margin: 0 0 1.25em;
+			color: rgba(255, 255, 255, 0.92);
+			font-size: 1.02em;
+			line-height: 1.85;
+			letter-spacing: 0.012em;
+		}
+
+		#about .about-copy p:last-child {
+			margin-bottom: 0;
+		}
+
+		#about .about-copy strong {
+			color: #ffffff;
+			font-weight: 700;
+		}
+
+		#about .about-introduction {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 190px;
+			gap: 1.5em;
+			align-items: center;
+			margin-bottom: 1.25em;
+		}
+
+		#about .about-introduction p {
+			margin-bottom: 0;
+		}
+
+		.about-portrait {
+			position: relative;
+			width: 190px;
+			margin: 0;
+			padding: 8px;
+			background: #f8f5ed;
+			border: 1px solid rgba(255, 255, 255, 0.7);
+			border-radius: 4px;
+			box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+			transform: rotate(2.5deg);
+			animation: portraitFloat 4.5s ease-in-out infinite;
+		}
+
+		.about-portrait img {
+			display: block;
+			width: 100%;
+			height: 220px;
+			object-fit: cover;
+			object-position: 50% 28%;
+			border-radius: 2px;
+			filter: saturate(0.88) contrast(1.04);
+		}
+
+		.paperclip {
+			position: absolute;
+			z-index: 3;
+			width: 31px;
+			height: 58px;
+			border: 5px solid #c9d6ff;
+			border-left-color: #ffffff;
+			border-radius: 999px;
+			box-shadow: 2px 3px 5px rgba(0, 0, 0, 0.28);
+			pointer-events: none;
+		}
+
+		.paperclip::after {
+			content: '';
+			position: absolute;
+			inset: 7px 7px -1px -1px;
+			border: 3px solid #ffffff;
+			border-left-color: transparent;
+			border-radius: 999px;
+		}
+
+		.paperclip--top {
+			top: -26px;
+			right: 18px;
+			transform: rotate(32deg);
+		}
+
+		.paperclip--bottom {
+			bottom: -24px;
+			left: -15px;
+			width: 26px;
+			height: 49px;
+			border-color: #f6d365;
+			border-right-color: #ffffff;
+			transform: rotate(-42deg);
+		}
+
+		.paperclip--bottom::after {
+			border-color: #ffffff;
+			border-right-color: transparent;
+			border-left-color: #ffffff;
+		}
+
+		@keyframes portraitFloat {
+			0%, 100% {
+				transform: translateY(0) rotate(2.5deg);
+			}
+			50% {
+				transform: translateY(-9px) rotate(1deg);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.about-portrait {
+				animation: none;
+			}
+		}
+
+		@media screen and (max-width: 760px) {
+			#about .about-introduction {
+				grid-template-columns: 1fr;
+				gap: 1.35em;
+			}
+
+			.about-portrait {
+				justify-self: center;
+				width: 176px;
+			}
+		}
+
+		@media screen and (max-width: 480px) {
+			#about {
+				padding: 2.25em 1.25em;
+			}
+
+			#about h2 {
+				font-size: 1.85em;
+			}
+
+			#about .about-introduction {
+				grid-template-columns: 1fr;
+				gap: 1.35em;
+			}
+
+			.about-portrait {
+				justify-self: center;
+				width: 176px;
+			}
+
+			#about .about-copy p {
+				font-size: 0.98em;
+				line-height: 1.75;
+			}
+		}
+
 /* Footer */
 
 	#footer {
