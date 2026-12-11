@@ -993,6 +993,7 @@ input, select, textarea {
 			text-align: center;
 			font-size: 1.35em;
 			letter-spacing: 0.02em;
+			text-shadow: 0 3px 14px rgba(0, 0, 0, 0.85), 0 0 22px rgba(129, 140, 248, 0.48);
 		}
 
 		.portfolio-section {
@@ -1035,6 +1036,21 @@ input, select, textarea {
 			color: #ffffff;
 			font-size: 1.45em;
 			text-align: left;
+			text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9), 0 0 18px rgba(196, 181, 253, 0.42);
+		}
+
+		.profile-block h3 span,
+		.learning-entry h3 span,
+		.about-subheading span {
+			display: inline-block;
+			filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+			transition: transform 0.25s ease;
+		}
+
+		.profile-block h3:hover span,
+		.learning-entry h3:hover span,
+		.about-subheading:hover span {
+			transform: translateY(-3px) rotate(-8deg) scale(1.12);
 		}
 
 		.profile-block p,
@@ -1058,9 +1074,17 @@ input, select, textarea {
 
 		.strength-card {
 			padding: 1em 1.15em;
-			background: rgba(76, 29, 149, 0.22);
-			border-left: 3px solid rgba(199, 210, 254, 0.82);
+			background: linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.055));
+			border: 1px solid rgba(255, 255, 255, 0.24);
 			border-radius: 10px;
+			box-shadow: 8px 10px 18px rgba(0, 0, 0, 0.34), inset 1px 1px 0 rgba(255, 255, 255, 0.16);
+			transform: translateZ(0);
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.strength-card:hover {
+			transform: translateY(-5px) rotateX(2deg);
+			box-shadow: 12px 16px 24px rgba(0, 0, 0, 0.42), inset 1px 1px 0 rgba(255, 255, 255, 0.22);
 		}
 
 		.strength-card h4,
@@ -1069,10 +1093,30 @@ input, select, textarea {
 			margin: 0 0 0.45em;
 			color: #ffffff;
 			font-size: 1.05em;
+			text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 255, 255, 0.2);
 		}
 
 		.strength-card p {
 			margin: 0;
+		}
+
+		.strength-card ul,
+		.interest-summary,
+		.aspirations-block ul {
+			margin: 0;
+			padding-left: 1.25em;
+		}
+
+		.strength-card li,
+		.interest-summary li,
+		.aspirations-block li {
+			margin: 0 0 0.55em;
+		}
+
+		.strength-card li:last-child,
+		.interest-summary li:last-child,
+		.aspirations-block li:last-child {
+			margin-bottom: 0;
 		}
 
 		.skill-category {
@@ -1090,6 +1134,7 @@ input, select, textarea {
 
 		.skill-bubbles span,
 		.interest-bubbles span {
+			position: relative;
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -1097,10 +1142,121 @@ input, select, textarea {
 			padding: 0.7em 1.1em;
 			border: 1px solid rgba(255, 255, 255, 0.72);
 			border-radius: 999px;
-			background: linear-gradient(135deg, rgba(129, 140, 248, 0.32), rgba(76, 29, 149, 0.25));
-			box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+			box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
 			font-weight: 700;
 			text-align: center;
+			overflow: visible;
+			transition: transform 0.25s ease, box-shadow 0.25s ease;
+		}
+
+		.skill-bubbles span::after,
+		.interest-bubbles span::after {
+			position: absolute;
+			right: -8px;
+			top: -18px;
+			opacity: 0;
+			transform: scale(0.2) rotate(-20deg);
+			font-size: 1.35em;
+			pointer-events: none;
+		}
+
+		.skill-bubbles span:nth-child(1) {
+			background: linear-gradient(135deg, #ef4444, #f97316);
+		}
+
+		.skill-bubbles span:nth-child(2) {
+			background: linear-gradient(135deg, #facc15, #22c55e);
+		}
+
+		.skill-bubbles span:nth-child(3) {
+			background: linear-gradient(135deg, #38bdf8, #6366f1);
+		}
+
+		.skill-bubbles span:nth-child(4) {
+			background: linear-gradient(135deg, #a855f7, #ec4899);
+		}
+
+		.skill-bubbles span:nth-child(5) {
+			background: linear-gradient(135deg, #14b8a6, #84cc16);
+		}
+
+		.skill-bubbles span:nth-child(6) {
+			background: linear-gradient(135deg, #fb7185, #f59e0b);
+		}
+
+		.skill-bubbles span:nth-child(7) {
+			background: linear-gradient(135deg, #60a5fa, #c084fc);
+		}
+
+		.skill-bubbles span:nth-child(8) {
+			background: linear-gradient(135deg, #2dd4bf, #f472b6);
+		}
+
+		.skill-bubbles span:nth-child(9) {
+			background: linear-gradient(135deg, #fb923c, #ef4444);
+		}
+
+		.skill-bubbles span:nth-child(10) {
+			background: linear-gradient(135deg, #818cf8, #22d3ee);
+		}
+
+		.skill-bubbles span:nth-child(11) {
+			background: linear-gradient(135deg, #4ade80, #eab308);
+		}
+
+		.skill-bubbles span:nth-child(12) {
+			background: linear-gradient(135deg, #e879f9, #60a5fa);
+		}
+
+		.skill-bubbles span:nth-child(1):hover {
+			animation: skillWiggle 0.55s ease;
+		}
+
+		.skill-bubbles span:nth-child(2):hover {
+			animation: skillBounce 0.7s ease;
+		}
+
+		.skill-bubbles span:nth-child(3):hover {
+			animation: skillSpin 0.65s ease;
+		}
+
+		.skill-bubbles span:nth-child(4):hover {
+			animation: skillPop 0.5s ease;
+		}
+
+		.skill-bubbles span:nth-child(5):hover {
+			animation: skillSway 0.7s ease;
+		}
+
+		.skill-bubbles span:nth-child(6):hover {
+			animation: skillFlip 0.65s ease;
+		}
+
+		.skill-bubbles span:nth-child(7):hover,
+		.skill-bubbles span:nth-child(8):hover,
+		.skill-bubbles span:nth-child(9):hover,
+		.skill-bubbles span:nth-child(10):hover,
+		.skill-bubbles span:nth-child(11):hover,
+		.skill-bubbles span:nth-child(12):hover {
+			animation: skillPop 0.5s ease;
+		}
+
+		.skill-bubbles span:nth-child(1)::after { content: '⚡'; }
+		.skill-bubbles span:nth-child(2)::after { content: '🚀'; }
+		.skill-bubbles span:nth-child(3)::after { content: '☁️'; }
+		.skill-bubbles span:nth-child(4)::after { content: '💰'; }
+		.skill-bubbles span:nth-child(5)::after { content: '👑'; }
+		.skill-bubbles span:nth-child(6)::after { content: '🎓'; }
+		.skill-bubbles span:nth-child(7)::after { content: '💬'; }
+		.skill-bubbles span:nth-child(8)::after { content: '🎹'; }
+		.skill-bubbles span:nth-child(9)::after { content: '🧭'; }
+		.skill-bubbles span:nth-child(10)::after { content: '🗺️'; }
+		.skill-bubbles span:nth-child(11)::after { content: '🍀'; }
+		.skill-bubbles span:nth-child(12)::after { content: '🌈'; }
+
+		.skill-bubbles span:hover::after,
+		.interest-bubbles span:hover::after {
+			animation: emojiPop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 		}
 
 		.skill-bubbles small {
@@ -1109,11 +1265,73 @@ input, select, textarea {
 		}
 
 		.skill-bubbles--languages span {
-			background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(129, 140, 248, 0.28));
+			background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+		}
+
+		.interest-bubbles {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.9em;
+			margin: 1.25em 0;
 		}
 
 		.interest-bubbles span {
-			background: linear-gradient(135deg, rgba(244, 114, 182, 0.24), rgba(129, 140, 248, 0.28));
+			min-height: 58px;
+		}
+
+		.interest-bubbles span:nth-child(1) {
+			background: linear-gradient(135deg, #f472b6, #fb7185);
+		}
+
+		.interest-bubbles span:nth-child(2) {
+			background: linear-gradient(135deg, #8b5cf6, #6366f1);
+		}
+
+		.interest-bubbles span:nth-child(3) {
+			background: linear-gradient(135deg, #06b6d4, #3b82f6);
+		}
+
+		.interest-bubbles span:nth-child(4) {
+			background: linear-gradient(135deg, #22c55e, #14b8a6);
+		}
+
+		.interest-bubbles span:nth-child(5) {
+			background: linear-gradient(135deg, #f59e0b, #ef4444);
+		}
+
+		.interest-bubbles span:nth-child(6) {
+			background: linear-gradient(135deg, #a855f7, #ec4899);
+		}
+
+		.interest-bubbles span:nth-child(1)::after { content: '🎨'; }
+		.interest-bubbles span:nth-child(2)::after { content: '🫶'; }
+		.interest-bubbles span:nth-child(3)::after { content: '🖥️'; }
+		.interest-bubbles span:nth-child(4)::after { content: '☁️'; }
+		.interest-bubbles span:nth-child(5)::after { content: '⚙️'; }
+		.interest-bubbles span:nth-child(6)::after { content: '🌐'; }
+
+		.interest-bubbles span:nth-child(1):hover {
+			animation: interestTilt 0.55s ease;
+		}
+
+		.interest-bubbles span:nth-child(2):hover {
+			animation: interestHeart 0.65s ease;
+		}
+
+		.interest-bubbles span:nth-child(3):hover {
+			animation: interestGlide 0.65s ease;
+		}
+
+		.interest-bubbles span:nth-child(4):hover {
+			animation: interestFloat 0.75s ease;
+		}
+
+		.interest-bubbles span:nth-child(5):hover {
+			animation: interestSpin 0.7s ease;
+		}
+
+		.interest-bubbles span:nth-child(6):hover {
+			animation: interestOrbit 0.75s ease;
 		}
 
 		.value-list {
@@ -1123,8 +1341,24 @@ input, select, textarea {
 
 		.value-card {
 			padding: 1em 1.15em;
-			background: rgba(255, 255, 255, 0.045);
+			border: 1px solid rgba(255, 255, 255, 0.18);
 			border-radius: 10px;
+			box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+		}
+
+		.value-card:nth-child(1) {
+			background: linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(14, 165, 233, 0.16));
+			border-left: 4px solid #60a5fa;
+		}
+
+		.value-card:nth-child(2) {
+			background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(236, 72, 153, 0.16));
+			border-left: 4px solid #c084fc;
+		}
+
+		.value-card:nth-child(3) {
+			background: linear-gradient(135deg, rgba(34, 197, 94, 0.34), rgba(250, 204, 21, 0.16));
+			border-left: 4px solid #4ade80;
 		}
 
 		.value-card ul,
@@ -1240,9 +1474,100 @@ input, select, textarea {
 			}
 		}
 
+		@keyframes emojiPop {
+			0% { opacity: 0; transform: scale(0.2) rotate(-20deg) translateY(8px); }
+			55% { opacity: 1; transform: scale(1.35) rotate(8deg) translateY(-4px); }
+			100% { opacity: 1; transform: scale(1) rotate(0) translateY(-8px); }
+		}
+
+		@keyframes skillWiggle {
+			0%, 100% { transform: translateX(0) rotate(0); }
+			25% { transform: translateX(-7px) rotate(-4deg); }
+			50% { transform: translateX(7px) rotate(4deg); }
+			75% { transform: translateX(-4px) rotate(-2deg); }
+		}
+
+		@keyframes skillBounce {
+			0%, 100% { transform: translateY(0); }
+			35% { transform: translateY(-16px) scale(1.06); }
+			65% { transform: translateY(4px) scale(0.96); }
+		}
+
+		@keyframes skillSpin {
+			0% { transform: rotate(0) scale(1); }
+			45% { transform: rotate(12deg) scale(1.08); }
+			100% { transform: rotate(-360deg) scale(1); }
+		}
+
+		@keyframes skillPop {
+			0%, 100% { transform: scale(1); }
+			45% { transform: scale(1.15) rotate(3deg); box-shadow: 0 12px 28px rgba(255, 255, 255, 0.24); }
+		}
+
+		@keyframes skillSway {
+			0%, 100% { transform: skewX(0); }
+			35% { transform: skewX(-10deg) translateX(-5px); }
+			70% { transform: skewX(10deg) translateX(5px); }
+		}
+
+		@keyframes skillFlip {
+			0%, 100% { transform: rotateY(0); }
+			50% { transform: rotateY(180deg) scale(1.05); }
+		}
+
+		@keyframes interestTilt {
+			0%, 100% { transform: rotate(0) translateY(0); }
+			40% { transform: rotate(-4deg) translateY(-8px); }
+			70% { transform: rotate(3deg) translateY(-3px); }
+		}
+
+		@keyframes interestHeart {
+			0%, 100% { transform: scale(1); }
+			35% { transform: scale(1.12); }
+			55% { transform: scale(0.96); }
+			75% { transform: scale(1.08); }
+		}
+
+		@keyframes interestGlide {
+			0%, 100% { transform: translateX(0); }
+			35% { transform: translateX(12px) skewX(-5deg); }
+			70% { transform: translateX(-5px) skewX(3deg); }
+		}
+
+		@keyframes interestFloat {
+			0%, 100% { transform: translateY(0) scale(1); }
+			50% { transform: translateY(-12px) scale(1.05); }
+		}
+
+		@keyframes interestSpin {
+			0%, 100% { transform: rotate(0); }
+			50% { transform: rotate(360deg) scale(1.06); }
+		}
+
+		@keyframes interestOrbit {
+			0%, 100% { transform: translate(0, 0) scale(1); }
+			25% { transform: translate(8px, -8px) scale(1.04); }
+			50% { transform: translate(0, -12px) scale(1.08); }
+			75% { transform: translate(-8px, -5px) scale(1.04); }
+		}
+
 		@media (prefers-reduced-motion: reduce) {
 			.about-portrait {
 				animation: none;
+			}
+
+			.skill-bubbles span,
+			.interest-bubbles span,
+			.profile-block h3 span,
+			.learning-entry h3 span,
+			.about-subheading span {
+				animation: none !important;
+				transition: none;
+			}
+
+			.skill-bubbles span::after,
+			.interest-bubbles span::after {
+				display: none;
 			}
 		}
 
@@ -1277,6 +1602,10 @@ input, select, textarea {
 
 			.portfolio-section > h2 {
 				font-size: 1.85em;
+			}
+
+			.interest-bubbles {
+				grid-template-columns: 1fr;
 			}
 		}
 
