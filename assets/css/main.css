@@ -1021,6 +1021,137 @@ input, select, textarea {
 			color: #ffffff;
 		}
 
+		.profile-photo-collage {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			align-items: start;
+			gap: 1rem;
+			margin: 0 0 2.25em;
+			padding: 0.75em 0.25em 0.25em;
+		}
+
+		.profile-photo {
+			position: relative;
+			margin: 0;
+			padding: 7px 7px 9px;
+			background: linear-gradient(145deg, #fffdf7, #f3eadb);
+			border: 1px solid rgba(255, 255, 255, 0.88);
+			border-radius: 7px;
+			box-shadow: 0 14px 24px rgba(0, 0, 0, 0.38);
+			animation: profilePhotoFloat 4.5s ease-in-out infinite;
+			transform-origin: center;
+		}
+
+		.profile-photo--piano {
+			--photo-angle: -3deg;
+			transform: rotate(var(--photo-angle));
+			animation-delay: -0.4s;
+		}
+
+		.profile-photo--guitar {
+			--photo-angle: 3.5deg;
+			transform: rotate(var(--photo-angle));
+			animation-delay: -1.3s;
+		}
+
+		.profile-photo--sunset {
+			--photo-angle: -2deg;
+			transform: rotate(var(--photo-angle));
+			animation-delay: -2.1s;
+		}
+
+		.profile-photo--cathedral {
+			--photo-angle: 4deg;
+			transform: rotate(var(--photo-angle));
+			animation-delay: -3.1s;
+		}
+
+		.profile-photo img {
+			display: block;
+			width: 100%;
+			height: 145px;
+			object-fit: cover;
+			border-radius: 3px;
+		}
+
+		.profile-photo--piano img {
+			object-position: 50% 55%;
+		}
+
+		.profile-photo--guitar img {
+			object-position: 50% 40%;
+		}
+
+		.profile-photo--sunset img {
+			object-position: 50% 50%;
+		}
+
+		.profile-photo--cathedral img {
+			object-position: 50% 40%;
+		}
+
+		.profile-photo figcaption {
+			min-height: 3.2em;
+			margin-top: 0.55em;
+			color: #2f3150;
+			font-size: clamp(0.68rem, 1vw, 0.78rem);
+			font-weight: 900;
+			line-height: 1.35;
+			text-align: center;
+			text-shadow: none;
+		}
+
+		.profile-sticker {
+			position: absolute;
+			z-index: 4;
+			display: grid;
+			place-items: center;
+			width: 38px;
+			height: 38px;
+			border: 3px solid rgba(255, 255, 255, 0.9);
+			border-radius: 50%;
+			box-shadow: 0 6px 12px rgba(0, 0, 0, 0.34);
+			font-size: 1.1rem;
+			filter: saturate(1.18);
+		}
+
+		.profile-sticker--music {
+			top: -16px;
+			right: -13px;
+			background: linear-gradient(135deg, #38bdf8, #a78bfa);
+			transform: rotate(12deg);
+		}
+
+		.profile-sticker--spark {
+			top: -14px;
+			left: -12px;
+			background: linear-gradient(135deg, #facc15, #fb7185);
+			transform: rotate(-10deg);
+		}
+
+		.profile-sticker--sun {
+			right: -12px;
+			bottom: 32px;
+			background: linear-gradient(135deg, #fb923c, #fde047);
+			transform: rotate(9deg);
+		}
+
+		.profile-sticker--heart {
+			left: -12px;
+			bottom: 38px;
+			background: linear-gradient(135deg, #ec4899, #8b5cf6);
+			transform: rotate(-12deg);
+		}
+
+		@keyframes profilePhotoFloat {
+			0%, 100% {
+				transform: translateY(0) rotate(var(--photo-angle));
+			}
+			50% {
+				transform: translateY(-9px) rotate(calc(var(--photo-angle) + 1deg));
+			}
+		}
+
 		.profile-block,
 		.learning-entry {
 			margin: 0 0 2em;
@@ -1591,6 +1722,10 @@ input, select, textarea {
 				animation: none;
 			}
 
+			.profile-photo {
+				animation: none;
+			}
+
 			.skill-bubbles span,
 			.interest-bubbles span,
 			.profile-block h3 span,
@@ -1637,6 +1772,16 @@ input, select, textarea {
 
 			.portfolio-section > h2 {
 				font-size: 1.85em;
+			}
+
+			.profile-photo-collage {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.25em 0.75em;
+				padding: 0.8em 0.25em 0.25em;
+			}
+
+			.profile-photo img {
+				height: 150px;
 			}
 
 			.interest-bubbles {
