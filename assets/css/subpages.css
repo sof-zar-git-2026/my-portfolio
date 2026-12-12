@@ -160,6 +160,19 @@ body.interests-page #bg {
 	max-width: 960px;
 }
 
+.sitemap-card .sitemap-title {
+	max-width: 520px;
+	margin: 0 auto 1.8em;
+	color: #ffffff;
+	font-size: clamp(1.05em, 2.2vw, 1.35em);
+	font-weight: 900;
+	line-height: 1.35;
+	letter-spacing: 0.015em;
+	text-align: center;
+	text-wrap: balance;
+	text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 20px rgba(147, 197, 253, 0.48);
+}
+
 .sitemap-tree ul {
 	margin: 0;
 	padding: 0;
