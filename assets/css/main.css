@@ -117,6 +117,15 @@ input, select, textarea {
 		line-height: 1.75em;
 	}
 
+	h4 {
+		color: #ffffff;
+		font-size: 1.12em;
+		font-weight: 900;
+		line-height: 1.25;
+		letter-spacing: 0.02em;
+		text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(147, 197, 253, 0.42);
+	}
+
 	a {
 		-moz-transition: border-color 0.2s ease-in-out;
 		-webkit-transition: border-color 0.2s ease-in-out;
@@ -1326,10 +1335,13 @@ input, select, textarea {
 		.strength-card h4,
 		.value-card h4,
 		.skill-category {
-			margin: 0 0 0.45em;
+			margin: 0 0 0.55em;
 			color: #ffffff;
-			font-size: 1.05em;
-			text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 14px rgba(255, 255, 255, 0.2);
+			font-size: clamp(1.08em, 2vw, 1.22em);
+			font-weight: 900;
+			line-height: 1.25;
+			letter-spacing: 0.018em;
+			text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(147, 197, 253, 0.42);
 		}
 
 		.strength-card p {
