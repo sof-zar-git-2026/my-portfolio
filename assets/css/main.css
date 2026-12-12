@@ -1553,6 +1553,112 @@ input, select, textarea {
 			border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 		}
 
+		.learning-layout {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 220px;
+			align-items: start;
+			gap: 1.25em;
+		}
+
+		.learning-layout--reversed {
+			grid-template-columns: 220px minmax(0, 1fr);
+		}
+
+		.speaker-photo {
+			position: relative;
+			align-self: start;
+			margin: 0.35em 0 0;
+			padding: 7px 7px 10px;
+			background: #fffdf7;
+			border: 1px solid rgba(255, 255, 255, 0.88);
+			border-radius: 5px;
+			box-shadow: 0 14px 24px rgba(0, 0, 0, 0.36);
+			animation: speakerPhotoFloat 4.5s ease-in-out infinite;
+		}
+
+		.speaker-photo--michelle {
+			--speaker-angle: 2.5deg;
+			transform: rotate(var(--speaker-angle));
+			animation-delay: -0.5s;
+		}
+
+		.speaker-photo--eoin {
+			--speaker-angle: -3deg;
+			transform: rotate(var(--speaker-angle));
+			animation-delay: -1.4s;
+		}
+
+		.speaker-photo--birgit {
+			--speaker-angle: 3deg;
+			transform: rotate(var(--speaker-angle));
+			animation-delay: -2.2s;
+		}
+
+		.speaker-photo--george {
+			--speaker-angle: -2.5deg;
+			transform: rotate(var(--speaker-angle));
+			animation-delay: -3.2s;
+		}
+
+		.speaker-photo img {
+			display: block;
+			width: 100%;
+			height: 190px;
+			object-fit: cover;
+			border-radius: 2px;
+		}
+
+		.speaker-photo--eoin img,
+		.speaker-photo--birgit img {
+			object-position: 50% 25%;
+		}
+
+		.speaker-photo--michelle img {
+			object-position: 50% 50%;
+		}
+
+		.speaker-photo--george img {
+			object-position: 50% 55%;
+		}
+
+		.speaker-tape {
+			position: absolute;
+			z-index: 4;
+			width: 58px;
+			height: 18px;
+			border: 1px solid rgba(255, 255, 255, 0.24);
+			box-shadow: 0 3px 7px rgba(0, 0, 0, 0.18);
+			opacity: 0.88;
+			pointer-events: none;
+		}
+
+		.speaker-tape--top {
+			top: -9px;
+			left: 50%;
+			background: linear-gradient(135deg, rgba(253, 230, 138, 0.92), rgba(251, 146, 60, 0.78));
+			transform: translateX(-50%) rotate(-4deg);
+		}
+
+		.speaker-tape--bottom {
+			right: -13px;
+			bottom: 12px;
+			background: linear-gradient(135deg, rgba(125, 211, 252, 0.9), rgba(196, 181, 253, 0.82));
+			transform: rotate(42deg);
+		}
+
+		.speaker-photo:nth-of-type(even) .speaker-tape--top {
+			background: linear-gradient(135deg, rgba(244, 114, 182, 0.86), rgba(196, 181, 253, 0.82));
+		}
+
+		@keyframes speakerPhotoFloat {
+			0%, 100% {
+				transform: translateY(0) rotate(var(--speaker-angle));
+			}
+			50% {
+				transform: translateY(-9px) rotate(calc(var(--speaker-angle) + 1deg));
+			}
+		}
+
 		#about .about-introduction {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) 190px;
@@ -1726,6 +1832,10 @@ input, select, textarea {
 				animation: none;
 			}
 
+			.speaker-photo {
+				animation: none;
+			}
+
 			.skill-bubbles span,
 			.interest-bubbles span,
 			.profile-block h3 span,
@@ -1782,6 +1892,21 @@ input, select, textarea {
 
 			.profile-photo img {
 				height: 150px;
+			}
+
+			.learning-layout,
+			.learning-layout--reversed {
+				grid-template-columns: 1fr;
+				gap: 1.25em;
+			}
+
+			.speaker-photo {
+				justify-self: center;
+				width: min(220px, 82%);
+			}
+
+			.learning-layout--reversed .speaker-photo {
+				grid-row: 2;
 			}
 
 			.interest-bubbles {
