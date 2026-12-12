@@ -301,6 +301,30 @@ body.interests-page #bg {
 	color: #fde68a;
 }
 
+.industry-entry .resource-link {
+	color: #ffffff;
+	font-weight: 900;
+	text-decoration-thickness: 2px;
+	text-decoration-color: rgba(253, 230, 138, 0.72);
+	text-underline-offset: 0.18em;
+	text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 14px rgba(250, 204, 21, 0.28);
+	transition: color 0.2s ease, text-decoration-color 0.2s ease, transform 0.2s ease;
+}
+
+.industry-entry .resource-link::after {
+	content: '↗';
+	display: inline-block;
+	margin-left: 0.35em;
+	color: #fde68a;
+	font-size: 0.78em;
+}
+
+.industry-entry .resource-link:hover,
+.industry-entry .resource-link:focus-visible {
+	color: #fff7b2;
+	text-decoration-color: #ffffff;
+}
+
 .industry-entry .section-label {
 	display: inline;
 	color: #fff7b2;
