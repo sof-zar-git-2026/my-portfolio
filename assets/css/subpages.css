@@ -332,6 +332,21 @@ body.interests-page #bg {
 	transform: rotate(var(--industry-photo-angle));
 }
 
+.industry-photo--no-padding {
+	width: fit-content;
+	max-width: 230px;
+	padding: 0;
+}
+
+.industry-photo--no-padding img {
+	width: auto;
+	height: auto;
+	max-width: 230px;
+	max-height: 190px;
+	object-fit: contain;
+	background: transparent;
+}
+
 .industry-event-layout--reversed .industry-photo--one {
 	--industry-photo-angle: -2.5deg;
 }
@@ -378,15 +393,45 @@ body.interests-page #bg {
 }
 
 .industry-interleaved-list li {
-	min-height: 8em;
 	overflow: hidden;
+}
+
+.industry-photo-gallery {
+	display: grid;
+	align-items: start;
+	justify-content: center;
+	gap: 0.9em;
+	margin-top: 1.25em;
+}
+
+.industry-photo-gallery--four {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.industry-photo-gallery--four .industry-inline-photo {
+	width: 150px;
+	max-width: 150px;
+	margin: 0.35em auto;
+}
+
+.industry-photo-gallery--four .industry-inline-photo img {
+	width: 150px;
+	height: 105px;
+	max-width: 150px;
+	max-height: 105px;
+	object-fit: cover;
+}
+
+.industry-photo-gallery--three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .industry-inline-photo {
 	position: relative;
-	width: 220px;
-	margin: 0.2em 0 0.75em 1.25em;
-	padding: 7px;
+	width: fit-content;
+	max-width: 220px;
+	margin: 0.35em auto;
+	padding: 0;
 	background: #fffdf7;
 	border: 1px solid rgba(255, 255, 255, 0.88);
 	border-radius: 5px;
@@ -417,8 +462,10 @@ body.interests-page #bg {
 
 .industry-inline-photo img {
 	display: block;
-	width: 100%;
-	height: 150px;
+	width: auto;
+	height: auto;
+	max-width: 220px;
+	max-height: 170px;
 	object-fit: contain;
 	object-position: 50% 50%;
 	background: #ede7dc;
@@ -426,9 +473,9 @@ body.interests-page #bg {
 }
 
 .industry-inline-photo--organ img {
-	object-fit: cover;
-	object-position: 50% 40%;
-	background: transparent;
+	object-fit: contain;
+	object-position: 50% 50%;
+	background: #ede7dc;
 }
 
 .industry-inline-photo--fill img {
@@ -455,6 +502,22 @@ body.interests-page #bg {
 	max-width: 220px;
 	max-height: 220px;
 	object-fit: contain;
+}
+
+.industry-inline-photo--fundraising {
+	width: fit-content;
+	max-width: 300px;
+	padding: 0;
+}
+
+.industry-inline-photo--fundraising img {
+	width: auto;
+	height: auto;
+	max-width: 300px;
+	max-height: 220px;
+	object-fit: contain;
+	object-position: 50% 25%;
+	background: #ede7dc;
 }
 
 .industry-photo--small img {
@@ -594,8 +657,15 @@ body.interests-page #bg {
 	.industry-inline-photo--right,
 	.industry-inline-photo--wide {
 		float: none;
-		width: min(220px, 82%);
-		margin: 1em auto 0.75em;
+		width: fit-content;
+		max-width: 82%;
+		margin: 0.75em auto;
+		padding: 0;
+	}
+
+	.industry-photo-gallery--four,
+	.industry-photo-gallery--three {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
