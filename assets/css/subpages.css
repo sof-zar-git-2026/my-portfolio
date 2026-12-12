@@ -367,8 +367,94 @@ body.interests-page #bg {
 	display: block;
 	width: 100%;
 	height: 190px;
-	object-fit: cover;
+	object-fit: contain;
+	object-position: 50% 50%;
+	background: #ede7dc;
 	border-radius: 2px;
+}
+
+.industry-interleaved-list {
+	overflow: hidden;
+}
+
+.industry-interleaved-list li {
+	min-height: 8em;
+	overflow: hidden;
+}
+
+.industry-inline-photo {
+	position: relative;
+	width: 220px;
+	margin: 0.2em 0 0.75em 1.25em;
+	padding: 7px;
+	background: #fffdf7;
+	border: 1px solid rgba(255, 255, 255, 0.88);
+	border-radius: 5px;
+	box-shadow: 0 14px 24px rgba(0, 0, 0, 0.36);
+	animation: industryPhotoFloat 4.5s ease-in-out infinite;
+	--industry-photo-angle: 2deg;
+}
+
+.industry-inline-photo--right {
+	float: right;
+	transform: rotate(var(--industry-photo-angle));
+}
+
+.industry-inline-photo--left {
+	float: left;
+	margin: 0.2em 1.25em 0.75em 0;
+	--industry-photo-angle: -2deg;
+	transform: rotate(var(--industry-photo-angle));
+}
+
+.industry-inline-photo--wide {
+	float: none;
+	width: min(320px, 70%);
+	margin: 1.25em auto 0;
+	--industry-photo-angle: 1.5deg;
+	transform: rotate(var(--industry-photo-angle));
+}
+
+.industry-inline-photo img {
+	display: block;
+	width: 100%;
+	height: 150px;
+	object-fit: contain;
+	object-position: 50% 50%;
+	background: #ede7dc;
+	border-radius: 2px;
+}
+
+.industry-inline-photo--organ img {
+	object-fit: cover;
+	object-position: 50% 40%;
+	background: transparent;
+}
+
+.industry-inline-photo--fill img {
+	object-fit: cover;
+	object-position: 50% 45%;
+	background: transparent;
+}
+
+.industry-inline-photo--building img {
+	object-fit: contain;
+	object-position: 50% 50%;
+	background: #ede7dc;
+}
+
+.industry-inline-photo--building {
+	width: fit-content;
+	max-width: 220px;
+	padding: 0;
+}
+
+.industry-inline-photo--building img {
+	width: auto;
+	height: auto;
+	max-width: 220px;
+	max-height: 220px;
+	object-fit: contain;
 }
 
 .industry-photo--small img {
@@ -501,6 +587,15 @@ body.interests-page #bg {
 
 	.industry-photo-grid {
 		width: 100%;
+	}
+
+	.industry-inline-photo,
+	.industry-inline-photo--left,
+	.industry-inline-photo--right,
+	.industry-inline-photo--wide {
+		float: none;
+		width: min(220px, 82%);
+		margin: 1em auto 0.75em;
 	}
 }
 
