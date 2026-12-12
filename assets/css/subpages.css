@@ -287,6 +287,16 @@ body.interests-page #bg {
 	margin-bottom: 0;
 }
 
+.industry-entry ul ul {
+	margin-top: 0.6em;
+	padding-left: 1.25em;
+	list-style: circle;
+}
+
+.industry-entry ul ul li {
+	margin-bottom: 0.45em;
+}
+
 .industry-entry li::marker {
 	color: #fde68a;
 }
