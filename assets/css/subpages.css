@@ -133,6 +133,23 @@ body.interests-page #bg {
 	text-align: center;
 }
 
+body.sitemap-page #header {
+	width: 100%;
+	text-align: center;
+}
+
+body.sitemap-page #header h1 {
+	width: 100%;
+	margin: 0 auto 0.45em;
+	color: #ffffff;
+	font-size: clamp(4em, 10vw, 6.5em);
+	font-weight: 900;
+	letter-spacing: 0.02em;
+	line-height: 1;
+	text-align: center;
+	text-shadow: 0 5px 14px rgba(0, 0, 0, 0.95), 0 0 24px rgba(147, 197, 253, 0.58);
+}
+
 .subpage-card .page-lead {
 	max-width: 650px;
 	margin: 0 auto 2em;
