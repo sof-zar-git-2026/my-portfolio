@@ -336,14 +336,15 @@ body.interests-page #bg {
 	width: fit-content;
 	max-width: 230px;
 	padding: 0;
+	line-height: 0;
 }
 
 .industry-photo--no-padding img {
 	width: auto;
 	height: auto;
 	max-width: 230px;
-	max-height: 190px;
-	object-fit: contain;
+	max-height: none;
+	object-fit: none;
 	background: transparent;
 }
 
