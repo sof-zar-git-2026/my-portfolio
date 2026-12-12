@@ -867,8 +867,108 @@ input, select, textarea {
 			width: 100%;
 		}
 
+		.about-portrait img,
+		.profile-photo img,
+		.speaker-photo img {
+			cursor: zoom-in;
+		}
+
+		.about-portrait img:focus-visible,
+		.profile-photo img:focus-visible,
+		.speaker-photo img:focus-visible {
+			outline: 3px solid #ffd166;
+			outline-offset: 4px;
+		}
+
+		.image-preview-dialog {
+			border: 1px solid rgba(255, 255, 255, 0.24);
+			border-radius: 0.7em;
+			box-shadow: 0 1.5em 5em rgba(0, 0, 0, 0.65);
+			color: #fff;
+			height: min(94vh, 60em);
+			max-height: none;
+			max-width: none;
+			overflow: hidden;
+			padding: 0;
+			width: min(94vw, 75em);
+		}
+
+		.image-preview-dialog::backdrop {
+			background: rgba(0, 0, 0, 0.88);
+			backdrop-filter: blur(4px);
+		}
+
+		.image-preview-panel {
+			background: #111;
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+		}
+
+		.image-preview-toolbar {
+			align-items: center;
+			background: #202020;
+			display: flex;
+			flex: 0 0 3.25em;
+			justify-content: space-between;
+			min-width: 0;
+			padding: 0 1em 0 1.25em;
+		}
+
+		.image-preview-toolbar h2 {
+			color: #fff;
+			font-size: 0.9em;
+			letter-spacing: 0.08em;
+			margin: 0;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			text-transform: uppercase;
+			white-space: nowrap;
+		}
+
+		.image-preview-close {
+			background: transparent;
+			border: 0;
+			color: rgba(255, 255, 255, 0.85);
+			cursor: pointer;
+			flex: 0 0 auto;
+			font: inherit;
+			font-size: 1.8em;
+			line-height: 1;
+			padding: 0.15em 0.35em;
+		}
+
+		.image-preview-close:hover,
+		.image-preview-close:focus-visible {
+			color: #fff;
+		}
+
+		.image-preview-content {
+			align-items: center;
+			display: flex;
+			flex: 1 1 auto;
+			justify-content: center;
+			min-height: 0;
+			overflow: hidden;
+			padding: 1em;
+		}
+
+		.image-preview-content img {
+			display: block;
+			height: auto;
+			max-height: 100%;
+			max-width: 100%;
+			object-fit: contain;
+			width: auto;
+		}
+
 		@media screen and (max-width: 736px) {
 			.cv-preview-dialog {
+				border-radius: 0.4em;
+				height: 96dvh;
+				width: 96vw;
+			}
+			.image-preview-dialog {
 				border-radius: 0.4em;
 				height: 96dvh;
 				width: 96vw;

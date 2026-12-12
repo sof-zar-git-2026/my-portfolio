@@ -740,3 +740,13 @@ body.interests-page #bg {
 		transition: none;
 	}
 }
+.industry-photo img,
+.industry-inline-photo img {
+	cursor: zoom-in;
+}
+
+.industry-photo img:focus-visible,
+.industry-inline-photo img:focus-visible {
+	outline: 3px solid #ffd166;
+	outline-offset: 4px;
+}
