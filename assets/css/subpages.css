@@ -176,6 +176,151 @@ body.interests-page #bg {
 	border-color: #ffffff;
 }
 
+.industry-section {
+	position: relative;
+	z-index: 2;
+	width: 100%;
+	max-width: 900px;
+	margin: 0 auto 5em;
+	padding: 3em 2.5em;
+	background: rgba(10, 15, 28, 0.35);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 16px;
+	color: #ffffff;
+	text-align: left;
+	line-height: 1.75;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+	scroll-margin-top: 6em;
+}
+
+.industry-section > h2 {
+	margin: 0 0 1em;
+	color: #ffffff;
+	font-size: clamp(1.85em, 4vw, 2.35em);
+	font-weight: 900;
+	line-height: 1.15;
+	text-align: center;
+	text-shadow: 0 4px 12px rgba(0, 0, 0, 0.95), 0 0 20px rgba(129, 140, 248, 0.42);
+}
+
+.industry-section > h2 span {
+	display: inline-block;
+	margin-right: 0.18em;
+	filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.5));
+	transition: transform 0.25s ease;
+}
+
+.industry-section > h2:hover span {
+	transform: translateY(-4px) rotate(-8deg) scale(1.12);
+}
+
+.industry-entry {
+	margin: 0 0 1.5em;
+	padding: 1.5em;
+	background: rgba(255, 255, 255, 0.075);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+	border-radius: 14px;
+	box-shadow: 8px 10px 20px rgba(0, 0, 0, 0.28), inset 1px 1px 0 rgba(255, 255, 255, 0.12);
+	transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.industry-entry:nth-of-type(4n + 1) {
+	background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(255, 255, 255, 0.055));
+	border-left: 4px solid #60a5fa;
+}
+
+.industry-entry:nth-of-type(4n + 2) {
+	background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), rgba(255, 255, 255, 0.055));
+	border-left: 4px solid #c084fc;
+}
+
+.industry-entry:nth-of-type(4n + 3) {
+	background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(255, 255, 255, 0.055));
+	border-left: 4px solid #4ade80;
+}
+
+.industry-entry:nth-of-type(4n + 4) {
+	background: linear-gradient(135deg, rgba(249, 115, 22, 0.24), rgba(255, 255, 255, 0.055));
+	border-left: 4px solid #fb923c;
+}
+
+.industry-entry:hover {
+	transform: translateY(-5px);
+	box-shadow: 12px 16px 26px rgba(0, 0, 0, 0.38), inset 1px 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.industry-entry h3 {
+	margin: 0 0 0.75em;
+	color: #ffffff;
+	font-size: 1.35em;
+	font-weight: 900;
+	line-height: 1.35;
+	text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 16px rgba(196, 181, 253, 0.38);
+}
+
+.industry-entry h3 span {
+	display: inline-block;
+	margin-right: 0.18em;
+	filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.45));
+	transition: transform 0.25s ease;
+}
+
+.industry-entry h3:hover span {
+	animation: industryEmojiBounce 0.65s ease;
+}
+
+.industry-entry ul {
+	margin: 0;
+	padding-left: 1.25em;
+	list-style: disc;
+}
+
+.industry-entry li {
+	margin: 0 0 0.65em;
+	padding-left: 0.25em;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.industry-entry li:last-child {
+	margin-bottom: 0;
+}
+
+.industry-entry li::marker {
+	color: #fde68a;
+}
+
+.industry-entry .section-label {
+	display: inline;
+	color: #fff7b2;
+	font-size: 1.05em;
+	font-weight: 900;
+	letter-spacing: 0.018em;
+	text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(250, 204, 21, 0.38);
+}
+
+.industry-scroll-down,
+.industry-back-top {
+	margin-top: 1.25em;
+	text-align: center;
+}
+
+.industry-scroll-down {
+	animation-name: industryScrollDown;
+}
+
+@keyframes industryScrollDown {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(9px); }
+}
+
+@keyframes industryEmojiBounce {
+	0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+	35% { transform: translateY(-10px) rotate(-8deg) scale(1.18); }
+	70% { transform: translateY(3px) rotate(5deg) scale(0.96); }
+}
+
 @media screen and (max-width: 600px) {
 	#main.subpage-main {
 		padding: 1.5em 1em 1em;
@@ -194,6 +339,14 @@ body.interests-page #bg {
 	.subpage-card {
 		padding: 2em 1.25em;
 	}
+
+	.industry-section {
+		padding: 2.25em 1.25em;
+	}
+
+	.industry-entry {
+		padding: 1.15em;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,5 +355,12 @@ body.interests-page #bg {
 		transform: none;
 		filter: none;
 		animation: none;
+	}
+
+	.industry-section > h2 span,
+	.industry-entry h3 span,
+	.industry-scroll-down {
+		animation: none;
+		transition: none;
 	}
 }
