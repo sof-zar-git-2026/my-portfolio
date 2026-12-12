@@ -885,12 +885,12 @@ input, select, textarea {
 			border-radius: 0.7em;
 			box-shadow: 0 1.5em 5em rgba(0, 0, 0, 0.65);
 			color: #fff;
-			height: min(94vh, 60em);
+			height: 85vh;
 			max-height: none;
 			max-width: none;
 			overflow: hidden;
 			padding: 0;
-			width: min(94vw, 75em);
+			width: 90vw;
 		}
 
 		.image-preview-dialog::backdrop {
@@ -956,8 +956,9 @@ input, select, textarea {
 		.image-preview-content img {
 			display: block;
 			height: auto;
-			max-height: 100%;
-			max-width: 100%;
+			margin: auto;
+			max-height: calc(85vh - 3.25em - 2em);
+			max-width: calc(90vw - 2em);
 			object-fit: contain;
 			width: auto;
 		}
@@ -970,8 +971,8 @@ input, select, textarea {
 			}
 			.image-preview-dialog {
 				border-radius: 0.4em;
-				height: 96dvh;
-				width: 96vw;
+				height: 85vh;
+				width: 90vw;
 			}
 		}
 
