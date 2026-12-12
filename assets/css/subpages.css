@@ -337,6 +337,10 @@ body.interests-page #bg {
 	max-width: 230px;
 	padding: 0;
 	line-height: 0;
+	border: 0;
+	border-radius: 2px;
+	background: transparent;
+	box-shadow: 0 14px 24px rgba(0, 0, 0, 0.36);
 }
 
 .industry-photo--no-padding img {
@@ -387,6 +391,16 @@ body.interests-page #bg {
 	object-position: 50% 50%;
 	background: #ede7dc;
 	border-radius: 2px;
+}
+
+.industry-photo--no-padding img {
+	width: auto;
+	height: auto;
+	max-width: 230px;
+	max-height: none;
+	object-fit: none;
+	object-position: 50% 50%;
+	background: transparent;
 }
 
 .industry-interleaved-list {
