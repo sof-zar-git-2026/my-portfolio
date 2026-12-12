@@ -156,6 +156,57 @@ body.interests-page #bg {
 	color: rgba(255, 255, 255, 0.88);
 }
 
+.sitemap-card {
+	max-width: 960px;
+}
+
+.sitemap-tree ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sitemap-tree ul ul {
+	margin: 0.5em 0 1.25em 1.35em;
+	padding-left: 1.35em;
+	border-left: 2px solid rgba(147, 197, 253, 0.38);
+}
+
+.sitemap-tree li {
+	margin: 0.35em 0;
+}
+
+.sitemap-tree a {
+	display: inline-block;
+	border-bottom: 1px solid transparent;
+	text-decoration: none;
+	transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.sitemap-tree a:hover {
+	border-bottom-color: #ffffff;
+	transform: translateX(3px);
+}
+
+.sitemap-h1 {
+	color: #ffffff;
+	font-size: 1.35em;
+	font-weight: 900;
+	text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95), 0 0 16px rgba(147, 197, 253, 0.42);
+}
+
+.sitemap-h2 {
+	color: #dbeafe;
+	font-size: 1.08em;
+	font-weight: 800;
+}
+
+.sitemap-h3 {
+	color: rgba(255, 255, 255, 0.88);
+	font-size: 0.92em;
+	font-weight: 600;
+}
+
 .back-home {
 	display: inline-block;
 	margin-top: 1.5em;
